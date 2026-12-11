@@ -9,6 +9,8 @@ export const PRESET_COLORS = [
   "#7c3aed", // Violet
   "#0891b2", // Cyan
   "#4b5563", // Gray
+  "#fb6f92", // Pink
+  "#ffcc33", // Yellow
 ];
 
 export const ACCOUNT_TYPE_OPTIONS: Array<{
