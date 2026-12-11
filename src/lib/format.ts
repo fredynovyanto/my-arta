@@ -9,6 +9,31 @@ export function formatCurrency(amount: number): string {
 }
 
 /**
+ * Menghapus semua karakter selain angka dan membuang nol di depan
+ * (kecuali jika nilainya memang "0").
+ */
+export function sanitizeNumericString(value: string): string {
+  const digits = value.replace(/\D/g, "");
+  if (!digits) return "";
+  return digits.replace(/^0+(?=\d)/, "");
+}
+
+/**
+ * Memformat angka/string digit menjadi pemisah ribuan bertitik (misal: "100.000").
+ */
+export function formatThousand(value: string | number): string {
+  const raw =
+    typeof value === "number"
+      ? Number.isFinite(value)
+        ? String(Math.trunc(Math.max(0, value)))
+        : ""
+      : sanitizeNumericString(value);
+
+  if (!raw) return "";
+  return raw.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+/**
  * Mengubah nilai tanggal dari GAS (baik "YYYY-MM-DD" maupun ISO string)
  * menjadi format "YYYY-MM-DD" sesuai zona waktu lokal pengguna.
  */

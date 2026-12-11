@@ -34,6 +34,7 @@ import {
   transferService,
 } from "@/services/transaction.service";
 import type { Account, Category } from "@/types/api";
+import { CurrencyInput } from "@/components/common/CurrencyInput";
 
 interface TransactionFormDialogProps {
   open: boolean;
@@ -363,14 +364,11 @@ function TransactionFormBody({
 
           <div className="space-y-2">
             <Label htmlFor="tx-amount">Nominal (Rp)</Label>
-            <Input
+            <CurrencyInput
               id="tx-amount"
-              type="number"
-              min={1}
-              step="1"
-              placeholder="Contoh: 50000"
+              placeholder="Contoh: 50.000"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onValueChange={setAmount}
               required
             />
             {amount && !Number.isNaN(parsedAmount) && parsedAmount > 0 && (

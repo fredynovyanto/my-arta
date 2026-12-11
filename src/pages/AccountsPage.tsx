@@ -55,6 +55,7 @@ import {
 import { cn } from "@/lib/utils";
 import { accountService } from "@/services/account.service";
 import type { Account, AccountType } from "@/types/api";
+import { CurrencyInput } from "@/components/common/CurrencyInput";
 
 type StatusFilter = "all" | "active" | "inactive";
 
@@ -550,16 +551,14 @@ export function AccountsPage() {
                 {!editingAccount ? (
                   <div className="space-y-2">
                     <Label htmlFor="acc-opening">Saldo Awal (Rp)</Label>
-                    <Input
+                    <CurrencyInput
                       id="acc-opening"
-                      type="number"
-                      min={0}
-                      step="1"
+                      placeholder="0"
                       value={form.opening_balance}
-                      onChange={(e) =>
+                      onValueChange={(val) =>
                         setForm((prev) => ({
                           ...prev,
-                          opening_balance: e.target.value,
+                          opening_balance: val,
                         }))
                       }
                     />

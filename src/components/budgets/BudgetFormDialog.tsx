@@ -22,6 +22,7 @@ import { ApiClientError } from "@/lib/api-client";
 import { getCurrentPeriod, toDateInputValue } from "@/lib/format";
 import { budgetService } from "@/services/budget.service";
 import type { Account, Budget, Category } from "@/types/api";
+import { CurrencyInput } from "@/components/common/CurrencyInput";
 
 interface BudgetFormDialogProps {
   open: boolean;
@@ -266,15 +267,12 @@ function BudgetFormBody({
 
         <div className="space-y-2">
           <Label htmlFor="budget-amount">Nominal Budget (Rp)</Label>
-          <Input
+          <CurrencyInput
             id="budget-amount"
-            type="number"
-            min={1}
-            step="1"
-            placeholder="Contoh: 1500000"
+            placeholder="Contoh: 1.500.000"
             value={form.amount}
-            onChange={(e) =>
-              setForm((prev) => ({ ...prev, amount: e.target.value }))
+            onValueChange={(val) =>
+              setForm((prev) => ({ ...prev, amount: val }))
             }
             required
           />
